@@ -1,4 +1,4 @@
-package com.yourname.ripples_addon.init.power;
+package com.zeml.ripplez.init.power;
 
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
@@ -8,12 +8,12 @@ import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 
-import com.yourname.ripples_addon.RipplesAddon;
+import com.zeml.ripplez.RipplezAddon;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class AddonStands {
-	public static final DeferredRegister<StandType> STANDS = DeferredRegister.create(JojoRegistries.DEFAULT_STANDS_REG, RipplesAddon.MOD_ID);
+	public static final DeferredRegister<StandType> STANDS = DeferredRegister.create(JojoRegistries.DEFAULT_STANDS_REG, RipplezAddon.MOD_ID);
 	
 	public static final DeferredHolder<StandType, EntityStandType> EXAMPLE = STANDS.register(
 			"example", id ->

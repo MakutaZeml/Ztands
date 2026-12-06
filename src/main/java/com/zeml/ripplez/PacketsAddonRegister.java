@@ -1,4 +1,4 @@
-package com.yourname.ripples_addon;
+package com.zeml.ripplez;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

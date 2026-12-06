@@ -98,7 +98,7 @@ repositories {
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
-    implementation "standobyte.jojo:ROTP-public-beta-NeoForge:${ripples_version}"
+    implementation "standobyte.jojo:ROTP-NeoForge:${ripples_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

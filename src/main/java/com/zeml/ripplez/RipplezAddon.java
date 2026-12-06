@@ -1,11 +1,11 @@
-package com.yourname.ripples_addon;
+package com.zeml.ripplez;
 
 import com.mojang.logging.LogUtils;
-import com.yourname.ripples_addon.init.*;
-import com.yourname.ripples_addon.init.power.AddonPlayerPowers;
-import com.yourname.ripples_addon.init.power.AddonStandAbilities;
-import com.yourname.ripples_addon.init.power.AddonStandEffects;
-import com.yourname.ripples_addon.init.power.AddonStands;
+import com.zeml.ripplez.init.*;
+import com.zeml.ripplez.init.power.AddonPlayerPowers;
+import com.zeml.ripplez.init.power.AddonStandAbilities;
+import com.zeml.ripplez.init.power.AddonStandEffects;
+import com.zeml.ripplez.init.power.AddonStands;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -15,12 +15,12 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
-@Mod(RipplesAddon.MOD_ID)
-public class RipplesAddon {
-    public static final String MOD_ID = "ripples_addon";
+@Mod(RipplezAddon.MOD_ID)
+public class RipplezAddon {
+    public static final String MOD_ID = "ripplez";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
+    public RipplezAddon(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.register(this);
 
         AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
