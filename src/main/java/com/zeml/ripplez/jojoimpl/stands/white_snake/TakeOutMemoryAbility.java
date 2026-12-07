@@ -1,5 +1,7 @@
 package com.zeml.ripplez.jojoimpl.stands.white_snake;
 
+import com.github.standobyte.jojo.config.core.types.ConfigBool;
+import com.github.standobyte.jojo.config.stand.AbilityConfigField;
 import com.github.standobyte.jojo.customobjects.DamageSourceModified;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
@@ -22,6 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -29,11 +32,15 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-public class TakeOutMemoryAbility extends StandEntityHeavyPunchAbility {
+import java.util.function.BooleanSupplier;
 
+public class TakeOutMemoryAbility extends StandEntityHeavyPunchAbility {
+    @AbilityConfigField
+    public ConfigBool makePersistent;
     public TakeOutMemoryAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);
         createActionObj = MemoryOut::new;
+        makePersistent = new ConfigBool(true);
     }
 
     @Nullable
@@ -59,9 +66,10 @@ public class TakeOutMemoryAbility extends StandEntityHeavyPunchAbility {
     }
 
     public static class MemoryOut extends StandEntityHeavyPunchAbility.StandEntityHeavyPunch {
-
+        private final BooleanSupplier persistent;
         public MemoryOut(EntityActionType ability) {
             super(ability);
+            this.persistent = ((TakeOutMemoryAbility) ability).makePersistent;
         }
 
         @Override
@@ -106,6 +114,9 @@ public class TakeOutMemoryAbility extends StandEntityHeavyPunchAbility {
                     StandUtil.broadcastSound((ServerLevel) level(), performer.position(),
                             AddonSoundEvents.DISC_TOOK, true, standPower,
                             performer.getSoundSource(), 1, 1);
+                    if(targetLiving instanceof Mob psycho && persistent.getAsBoolean()){
+                        psycho.setPersistenceRequired();
+                    }
                 }
             }
 

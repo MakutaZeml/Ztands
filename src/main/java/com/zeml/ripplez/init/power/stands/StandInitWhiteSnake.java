@@ -62,7 +62,6 @@ public class StandInitWhiteSnake {
 
                         .addAbility("throw_disc", AddonStandAbilities.THROW_DISC)
                         .inHotbar(0, InputMethod.CLICK)
-
                         .addSkill(StandUnlockableSkill.startingAbility("punch"))
                         .addSkill(StandUnlockableSkill.startingAbility("barrage"))
                         .addSkill(StandUnlockableSkill.startingAbility("heavy_punch"))
@@ -79,4 +78,6 @@ public class StandInitWhiteSnake {
                         .addSkill(StandUnlockableSkill.startingAbility("guard"))
                 , id).discTooltipWIP();
     }
+
+
 }

@@ -1,5 +1,6 @@
 package com.zeml.ripplez;
 
+import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
 import com.mojang.logging.LogUtils;
 import com.zeml.ripplez.init.*;
 import com.zeml.ripplez.init.power.AddonPlayerPowers;
@@ -33,6 +34,11 @@ public class RipplezAddon {
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         AddonItems.ITEMS.register(modEventBus);
         AddonSoundEvents.SOUNDS.register(modEventBus);
+    }
+
+    @SubscribeEvent
+    private void registerConfig(RegisterRotpConfigEvent event){
+        AddonStands.addStandConfigs(event);
     }
 
     @SubscribeEvent
