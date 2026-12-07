@@ -37,7 +37,7 @@ public class StandInitZaHando {
                         })
                         .addAbility("heavy_punch", ModStandAbilities.HEAVY_PUNCH)
                         .addAbility("erasure", AddonStandAbilities.ERASURE)
-                        /*.addAbility("erase_finisher",AddonStandAbilities.ERASE_FINISHER, punch->{
+                        .addAbility("erase_finisher",AddonStandAbilities.ERASE_FINISHER, punch->{
                             punch.initIsFinisher();
                         })
                         .addAbility("erase_space", AddonStandAbilities.ERASE_SPACE)
@@ -47,15 +47,15 @@ public class StandInitZaHando {
                         .addAbility("grab_barrage", ModStandAbilities.BARRAGE)
 
                         .addAbility("erase_items",AddonStandAbilities.ERASE_ITEMS.get())
-*/
+
                         .makeControlScheme("hotbar")
                         .bind("punch", InputMethod.CLICK, InputKey.LMB)
                         .bind("barrage", InputMethod.HOLD, InputKey.LMB)
                         .bind("heavy_punch", InputMethod.CLICK, InputKey.RMB)
                         .bind("erasure",InputMethod.HOLD,InputKey.RMB)
-                        //.bind("erase_space",InputMethod.HOLD,InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+                        .bind("erase_space",InputMethod.HOLD,InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 
-                        //.bind("erase_items",InputMethod.HOLD,InputKey.C)
+                        .bind("erase_items",InputMethod.HOLD,InputKey.C)
 
 
 
