@@ -7,6 +7,8 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 
 import com.zeml.ripplez.jojoimpl.stands.hand.*;
 import com.zeml.ripplez.jojoimpl.stands.white_snake.DiscOutAbility;
+import com.zeml.ripplez.jojoimpl.stands.white_snake.TakeOutMemoryAbility;
+import com.zeml.ripplez.jojoimpl.stands.white_snake.TakeOutStandAbility;
 import com.zeml.ripplez.jojoimpl.stands.white_snake.ThrowDiscAbility;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -33,6 +35,12 @@ public final class AddonStandAbilities {
     //-----------------------------------------------WHITE SNAKE--------------------------------------------------------------------------
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> DISCFY = ABILITY_TYPES.register(
             "discfy", key -> new AbilityType<>(key, DiscOutAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> TAKE_OUT_MEMORY = ABILITY_TYPES.register(
+            "take_memory", key -> new AbilityType<>(key, TakeOutMemoryAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> TAKE_OUT_STAND = ABILITY_TYPES.register(
+            "take_stand", key -> new AbilityType<>(key, TakeOutStandAbility::new));
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_DISC = ABILITY_TYPES.register(
             "throw_disc", key -> new AbilityType<>(key, ThrowDiscAbility::new));

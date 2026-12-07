@@ -15,6 +15,7 @@ public class AddonSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> ERASURE = SOUNDS.register("erasure", SoundEvent::createVariableRangeEvent);
     public static final DeferredHolder<SoundEvent, SoundEvent> CD_OUT = SOUNDS.register("disc_out", SoundEvent::createVariableRangeEvent);
     public static final DeferredHolder<SoundEvent, SoundEvent> STEP_BEHIND = SOUNDS.register("step_behind", SoundEvent::createVariableRangeEvent);
+    public static final DeferredHolder<SoundEvent, SoundEvent> DISC_TOOK = SOUNDS.register("disc_extract", SoundEvent::createVariableRangeEvent);
 
     //-----------------------------------------------DISC--------------------------------------------------------------------------
     public static final DeferredHolder<SoundEvent, SoundEvent> ALELUYA = SOUNDS.register("aleluya", SoundEvent::createVariableRangeEvent);

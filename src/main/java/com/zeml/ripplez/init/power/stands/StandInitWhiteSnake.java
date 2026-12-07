@@ -36,21 +36,16 @@ public class StandInitWhiteSnake {
                             punch.setDefaultPhaseLength(ActionPhase.WINDUP, 5);
                         })
                         .addAbility("heavy_punch", ModStandAbilities.HEAVY_PUNCH)
-
+                        .addAbility("guard", ModStandAbilities.GUARD)
                         .addAbility("grab", ModStandAbilities.GRAB)
 
                         .addAbility("block_toss", ModStandAbilities.BLOCK_TOSS)
                         .addAbility("discfy", AddonStandAbilities.DISCFY)
                         .addAbility("barrage", ModStandAbilities.BARRAGE)
                         .addAbility("grab_barrage", ModStandAbilities.BARRAGE)
-                        /*
-                        .addAbility("put_disc", AddonStandAbilities.PUT_DISC)
-                        .addAbility("take_memory",AddonStandAbilities.TAKE_OUT_MEMORY, take -> take.isSubAbility = true)
-                        .addAbility("take_stand",AddonStandAbilities.TAKE_OUT_STAND, take -> take.isSubAbility=true)
+                        .addAbility("take_memory", AddonStandAbilities.TAKE_OUT_MEMORY, take -> take.isSubAbility = true)
+                        .addAbility("take_stand", AddonStandAbilities.TAKE_OUT_STAND, take -> take.isSubAbility = true)
 
-
-
-*/
                         .makeControlScheme("hotbar")
                         .bind("punch", InputMethod.CLICK, InputKey.LMB)
                         .bind("barrage", InputMethod.HOLD, InputKey.LMB)
@@ -59,6 +54,7 @@ public class StandInitWhiteSnake {
                         .bind("block_toss", InputMethod.HOLD, InputKey.LMB)
                         .bind("put_disc", InputMethod.CLICK, InputKey.RMB)
                         .bind("discfy", InputMethod.HOLD, InputKey.RMB)
+                        .bind("guard", InputMethod.CLICK, InputKey.MMB)
 
                         .makeHotbar(0, InputKey.X, InputKey.C)
 
@@ -80,7 +76,7 @@ public class StandInitWhiteSnake {
                         .addSkill(StandUnlockableSkill.unlockableAbility("melt_ur_heart", 100))
                         .addSkill(StandUnlockableSkill.unlockableAbility("fake_snake", 200).prerequisiteSkill("melt_ur_heart"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 100).prerequisiteSkill("melt_ur_heart"))
-
+                        .addSkill(StandUnlockableSkill.startingAbility("guard"))
                 , id).discTooltipWIP();
     }
 }
