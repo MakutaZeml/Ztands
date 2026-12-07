@@ -9,15 +9,18 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class AddonSoundEvents {
-	public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, RipplezAddon.MOD_ID);
-	//-----------------------------------------------SOUND--------------------------------------------------------------------------
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, RipplezAddon.MOD_ID);
+    //-----------------------------------------------SOUND--------------------------------------------------------------------------
 
-	public static final DeferredHolder<SoundEvent, SoundEvent> ERASURE = SOUNDS.register("erasure", SoundEvent::createVariableRangeEvent);
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERASURE = SOUNDS.register("erasure", SoundEvent::createVariableRangeEvent);
+    public static final DeferredHolder<SoundEvent, SoundEvent> CD_OUT = SOUNDS.register("disc_out", SoundEvent::createVariableRangeEvent);
+    public static final DeferredHolder<SoundEvent, SoundEvent> STEP_BEHIND = SOUNDS.register("step_behind", SoundEvent::createVariableRangeEvent);
 
-	//-----------------------------------------------DISC--------------------------------------------------------------------------
-	public static final DeferredHolder<SoundEvent, SoundEvent> ALELUYA = SOUNDS.register("aleluya", SoundEvent::createVariableRangeEvent);
-	public static final ResourceKey<JukeboxSong> ALELUYA_KEY = createSong("aleluya");
-	private static ResourceKey<JukeboxSong> createSong(String name){
-		return ResourceKey.create(Registries.JUKEBOX_SONG, RipplezAddon.resLoc(name));
-	}
+    //-----------------------------------------------DISC--------------------------------------------------------------------------
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALELUYA = SOUNDS.register("aleluya", SoundEvent::createVariableRangeEvent);
+    public static final ResourceKey<JukeboxSong> ALELUYA_KEY = createSong("aleluya");
+
+    private static ResourceKey<JukeboxSong> createSong(String name) {
+        return ResourceKey.create(Registries.JUKEBOX_SONG, RipplezAddon.resLoc(name));
+    }
 }
