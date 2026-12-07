@@ -15,19 +15,17 @@ import org.jetbrains.annotations.ApiStatus;
 public class StandInitZaHando {
 
     @ApiStatus.Internal
-    public static EntityStandType create(ResourceLocation id){
+    public static EntityStandType create(ResourceLocation id) {
         return new EntityStandType(
                 new StandStats.Builder()
                         .power(13.5)
                         .speed(12)
-                        .range(3,7.5)
+                        .range(3, 7.5)
                         .durability(9)
                         .precision(8.5)
                         .build(),
                 new MovesetBuilder()
-
                         .addHumanoidStandStuff()
-
 
                         .addAbility("punch", ModStandAbilities.PUNCH)
                         .addAbility("punch2", ModStandAbilities.PUNCH)
@@ -37,39 +35,35 @@ public class StandInitZaHando {
                         })
                         .addAbility("heavy_punch", ModStandAbilities.HEAVY_PUNCH)
                         .addAbility("erasure", AddonStandAbilities.ERASURE)
-                        .addAbility("erase_finisher",AddonStandAbilities.ERASE_FINISHER, punch->{
+                        .addAbility("erase_finisher", AddonStandAbilities.ERASE_FINISHER, punch -> {
                             punch.initIsFinisher();
                         })
                         .addAbility("erase_space", AddonStandAbilities.ERASE_SPACE)
-
                         .addAbility("barrage", AddonStandAbilities.ERASE_BARRAGE)
-
                         .addAbility("grab_barrage", ModStandAbilities.BARRAGE)
-
-                        .addAbility("erase_items",AddonStandAbilities.ERASE_ITEMS.get())
+                        .addAbility("guard", ModStandAbilities.GUARD)
+                        .addAbility("erase_items", AddonStandAbilities.ERASE_ITEMS.get())
 
                         .makeControlScheme("hotbar")
                         .bind("punch", InputMethod.CLICK, InputKey.LMB)
                         .bind("barrage", InputMethod.HOLD, InputKey.LMB)
                         .bind("heavy_punch", InputMethod.CLICK, InputKey.RMB)
-                        .bind("erasure",InputMethod.HOLD,InputKey.RMB)
-                        .bind("erase_space",InputMethod.HOLD,InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+                        .bind("erasure", InputMethod.HOLD, InputKey.RMB)
+                        .bind("erase_space", InputMethod.HOLD, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+                        .bind("guard", InputMethod.CLICK, InputKey.MMB)
 
-                        .bind("erase_items",InputMethod.HOLD,InputKey.C)
-
-
+                        .bind("erase_items", InputMethod.HOLD, InputKey.C)
 
                         .finalizeControlScheme()
 
-
                         .addSkill(StandUnlockableSkill.startingAbility("punch"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("barrage",500).prerequisiteSkill("erasure"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("barrage", 500).prerequisiteSkill("erasure"))
                         .addSkill(StandUnlockableSkill.startingAbility("heavy_punch"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("erase_finisher",100).prerequisiteSkill("erasure","erase_items"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("erase_items",10))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("erasure",300))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("erase_space",200).prerequisiteSkill("erasure"))
-
+                        .addSkill(StandUnlockableSkill.unlockableAbility("erase_finisher", 100).prerequisiteSkill("erasure", "erase_items"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("erase_items", 10))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("erasure", 300))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("erase_space", 200).prerequisiteSkill("erasure"))
+                        .addSkill(StandUnlockableSkill.startingAbility("guard"))
                 , id);
 
     }
