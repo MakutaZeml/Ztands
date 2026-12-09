@@ -38,7 +38,7 @@ public class RipplezAddon {
 
     @SubscribeEvent
     private void registerConfig(RegisterRotpConfigEvent event){
-        AddonStands.addStandConfigs(event);
+
     }
 
     @SubscribeEvent
